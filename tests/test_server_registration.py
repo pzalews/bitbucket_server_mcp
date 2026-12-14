@@ -76,7 +76,7 @@ def test_pull_request_state_enum_schema() -> None:
     mcp = create_server()
     tools = asyncio.run(mcp.list_tools())
     tool = next(t for t in tools if t.name == "list_pull_requests")
-    props = tool.to_mcp_tool().inputSchema["properties"]
+    props = tool.to_mcp_tool().input_schema["properties"]
     assert _enum_values(props["state"]) == {"OPEN", "MERGED", "DECLINED"}
 
 
@@ -84,7 +84,7 @@ def test_pull_request_direction_enum_schema() -> None:
     mcp = create_server()
     tools = asyncio.run(mcp.list_tools())
     tool = next(t for t in tools if t.name == "list_pull_requests")
-    props = tool.to_mcp_tool().inputSchema["properties"]
+    props = tool.to_mcp_tool().input_schema["properties"]
     assert _enum_values(props["direction"]) == {"INCOMING", "OUTGOING"}
 
 
@@ -92,7 +92,7 @@ def test_dashboard_pr_enum_schemas() -> None:
     mcp = create_server()
     tools = asyncio.run(mcp.list_tools())
     tool = next(t for t in tools if t.name == "get_dashboard_pull_requests")
-    props = tool.to_mcp_tool().inputSchema["properties"]
+    props = tool.to_mcp_tool().input_schema["properties"]
     assert _enum_values(props["state"]) == {"OPEN", "MERGED", "DECLINED"}
     assert _enum_values(props["role"]) == {"AUTHOR", "REVIEWER", "PARTICIPANT"}
     assert _enum_values(props["participant_status"]) == {"APPROVED", "UNAPPROVED", "NEEDS_WORK"}
@@ -105,7 +105,7 @@ def test_add_comment_state_enum_schema() -> None:
     mcp = create_server()
     tools = asyncio.run(mcp.list_tools())
     tool = next(t for t in tools if t.name == "add_comment")
-    props = tool.to_mcp_tool().inputSchema["properties"]
+    props = tool.to_mcp_tool().input_schema["properties"]
     assert _enum_values(props["state"]) == {"OPEN", "PENDING"}
 
 
@@ -113,5 +113,5 @@ def test_publish_review_status_enum_schema() -> None:
     mcp = create_server()
     tools = asyncio.run(mcp.list_tools())
     tool = next(t for t in tools if t.name == "publish_review")
-    props = tool.to_mcp_tool().inputSchema["properties"]
+    props = tool.to_mcp_tool().input_schema["properties"]
     assert _enum_values(props["status"]) == {"APPROVED", "UNAPPROVED", "NEEDS_WORK"}
